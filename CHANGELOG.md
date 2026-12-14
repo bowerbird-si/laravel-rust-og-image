@@ -6,6 +6,11 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-14
+
 ### Added
 
-- The package scaffold.
+- Pure-Rust Open Graph SVG and PNG card generator (`OgCard`, `OgTheme`, `OgRenderer`, `OgRendererBuilder`, `OgImageError`) with neutral dark and light palettes and hex color validation.
+- Process-wide cached font database with bundled Apache-2.0 Open Sans Regular and Bold fonts (`bundled-fonts` default feature) plus custom font bytes and opt-in system font loading.
+- Pluggable SVG template trait (`OgTemplate`, closure support, `DefaultTemplate` with word wrapping, `escape_xml`) and bounded SVG rasterization that ignores external image `href` references.
+- Laravel for Rust 0.3 HTTP response helpers (`png_response`, `png_response_with_template`, `svg_response`, `OgCard::to_png_response`) behind the default `laravel` feature.

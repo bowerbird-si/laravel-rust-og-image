@@ -1,7 +1,7 @@
 # laravel-rust-og-image
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-og-image/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-og-image/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/docs/index.md) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT AND Apache-2.0](https://img.shields.io/badge/licence-MIT%20AND%20Apache--2.0-blue?style=flat)](#status-and-licence) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/crates/laravel-rust-og-image/src/lib.rs)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-og-image/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-og-image/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-og-image?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-og-image) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-og-image?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-og-image) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT AND Apache-2.0](https://img.shields.io/badge/licence-MIT%20AND%20Apache--2.0-blue?style=flat)](#status-and-licence) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/crates/laravel-rust-og-image/src/lib.rs)
 <!-- /kit:badges -->
 
 Pure-Rust Open Graph SVG and PNG card generator with cached fonts and pluggable templates for Laravel for Rust. Render 1200 × 630 social preview cards in memory without Node.js or headless browsers.
@@ -9,7 +9,7 @@ Pure-Rust Open Graph SVG and PNG card generator with cached fonts and pluggable 
 ## Quick start
 
 ```shellscript
-cargo add laravel-rust-og-image --git https://github.com/bowerbird-si/laravel-rust-og-image
+cargo add laravel-rust-og-image
 ```
 
 ```rust

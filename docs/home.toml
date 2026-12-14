@@ -1,6 +1,6 @@
 tagline = "Pure-Rust Open Graph SVG and PNG card generator for Laravel for Rust."
 lead = "Render 1200 × 630 Open Graph preview cards to SVG and PNG in pure Rust with a process-wide cached font database, bundled Open Sans fonts, pluggable SVG templates, and Laravel HTTP responses."
-install = "cargo add laravel-rust-og-image --git https://github.com/bowerbird-si/laravel-rust-og-image"
+install = "cargo add laravel-rust-og-image"
 
 [[feature]]
 title = "Cached bundled fonts"
