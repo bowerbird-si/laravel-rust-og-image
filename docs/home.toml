@@ -1,0 +1,55 @@
+tagline = "Pure-Rust Open Graph SVG and PNG card generator for Laravel for Rust."
+lead = "Render 1200 × 630 Open Graph preview cards to SVG and PNG in pure Rust with a process-wide cached font database, bundled Open Sans fonts, pluggable SVG templates, and Laravel HTTP responses."
+install = "cargo add laravel-rust-og-image --git https://github.com/bowerbird-si/laravel-rust-og-image"
+
+[[feature]]
+title = "Cached bundled fonts"
+text = "Embeds Apache-2.0 Open Sans Regular and Bold behind the default `bundled-fonts` feature in a shared process-wide `fontdb::Database` so PNG rendering works identically without system fonts."
+
+[[feature]]
+title = "Pluggable SVG templates"
+text = "Use the built-in `DefaultTemplate` with word wrapping and neutral dark or light themes, or pass any `OgTemplate` implementation or closure with `escape_xml`."
+
+[[feature]]
+title = "Bounded pure-Rust rasterization"
+text = "Rasterizes SVG to PNG with `resvg` and `tiny-skia`, enforcing axis and pixel ceilings while ignoring external file, URL, and image `href` references."
+
+[[feature]]
+title = "Laravel HTTP responses"
+text = "Serve PNG or SVG cards directly from routes with `OgCard::to_png_response` or `OgRenderer::png_response`, setting `Content-Type`, `X-Content-Type-Options: nosniff`, and configurable `Cache-Control`."
+
+[[example]]
+title = "Render a PNG card"
+text = "Create an `OgCard` and render PNG bytes using the cached bundled font database."
+lang = "rust"
+code = """
+use laravel_rust_og_image::{OgCard, OgImageError, OgRenderer};
+
+fn main() -> Result<(), OgImageError> {
+    let card = OgCard::new("Release notes")
+        .eyebrow("Product updates")
+        .subtitle("See what changed this week")
+        .footer("Documentation");
+    let png = OgRenderer::new().render_png(&card)?;
+    println!("{} × {} pixels, {} bytes", card.width, card.height, png.len());
+    Ok(())
+}
+"""
+
+[[example]]
+title = "Serve cards from a Laravel route"
+text = "Return an Open Graph PNG response directly from a Laravel for Rust route."
+lang = "rust"
+code = """
+use laravel::{Application, axum::extract::Path};
+use laravel_rust_og_image::OgCard;
+
+Application::configure()
+    .with_routing(|routing, _| {
+        routing.routes(|routes| {
+            routes.get("/og/{title}", |Path(title): Path<String>| async move {
+                OgCard::new(title).eyebrow("Documentation").to_png_response()
+            });
+        });
+    });
+"""

@@ -1,45 +1,49 @@
 # laravel-rust-og-image
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-og-image/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-og-image/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/docs/index.md) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/crates/laravel-rust-og-image/src/lib.rs)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-og-image/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-og-image/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/docs/index.md) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT AND Apache-2.0](https://img.shields.io/badge/licence-MIT%20AND%20Apache--2.0-blue?style=flat)](#status-and-licence) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/crates/laravel-rust-og-image/src/lib.rs)
 <!-- /kit:badges -->
 
-Pure-Rust Open Graph SVG and PNG card generator with cached fonts and pluggable templates for Laravel for Rust.
-
-**Status:** in development, not released yet.
+Pure-Rust Open Graph SVG and PNG card generator with cached fonts and pluggable templates for Laravel for Rust. Render 1200 × 630 social preview cards in memory without Node.js or headless browsers.
 
 ## Quick start
 
-```toml
-[dependencies]
-laravel-rust-og-image = { git = "https://github.com/bowerbird-si/laravel-rust-og-image" }
+```shellscript
+cargo add laravel-rust-og-image --git https://github.com/bowerbird-si/laravel-rust-og-image
 ```
 
 ```rust
-//! Quick start: the README shows this program, and CI builds and runs it.
+use laravel_rust_og_image::{OgCard, OgImageError, OgRenderer};
 
-fn main() {
-    println!("laravel-rust-og-image {}", laravel_rust_og_image::version());
+fn main() -> Result<(), OgImageError> {
+    let card = OgCard::new("Release notes")
+        .eyebrow("Product updates")
+        .subtitle("See what changed this week")
+        .footer("Documentation");
+    let png = OgRenderer::new().render_png(&card)?;
+    println!("{} × {} pixels, {} bytes", card.width, card.height, png.len());
+    Ok(())
 }
 ```
 
-The same program is [`crates/laravel-rust-og-image/examples/quickstart.rs`](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/crates/laravel-rust-og-image/examples/quickstart.rs);
-CI builds and runs it.
+See the [compiled example](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/crates/laravel-rust-og-image/examples/quickstart.rs).
 
 ## Installation and configuration
 
-See the [guide](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/docs/index.md).
+The default features are `laravel` (Laravel for Rust 0.3 HTTP response helpers) and `bundled-fonts` (embeds Apache-2.0 Open Sans Regular and Bold in a shared process-wide font cache). Disable default features and pick only what you need, such as `--no-default-features --features bundled-fonts` for framework-free PNG rendering.
+
+Read [Getting started](https://oss.bowerbird.si/og-image/docs/getting-started/) for Laravel routes, themes, custom fonts, and pluggable SVG templates.
 
 ## Compatibility
 
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-og-image` | none | — | — | 1.99 |
+| `laravel-rust-og-image` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-1 tests (counted by `kit readme`)
+14 tests (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
@@ -49,15 +53,19 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/
 
 Issues and pull requests are welcome, of any size: bug reports, failing test cases, docs fixes, new
 features. Contributions written with AI coding agents are welcome too; please say what you checked. Run
-`scripts/kit ci` before opening a pull request, and see [CONTRIBUTING.md](CONTRIBUTING.md). If you aren't
+`scripts/kit ci` before opening a pull request, and see [CONTRIBUTING.md](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/CONTRIBUTING.md). If you aren't
 sure, open an issue first.
 
 ## Credits
 
-Built for Laravel for Rust.
+Rasterizes SVG cards in pure Rust with [resvg](https://github.com/linebender/resvg) and [tiny-skia](https://github.com/linebender/tiny-skia). Default bundled fonts are Open Sans Regular and Bold (Apache-2.0); see [NOTICE](NOTICE) and [LICENSES/Apache-2.0.txt](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/crates/laravel-rust-og-image/LICENSES/Apache-2.0.txt).
 
 ## Status and licence
 
-Maintenance status: active. MIT licensed, see [LICENSE](LICENSE).
+<!-- kit:licence -->
+Licence: `MIT AND Apache-2.0`. The [MIT licence](LICENSE) covers the code. See [NOTICE](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/crates/laravel-rust-og-image/NOTICE) and [LICENSES/](https://github.com/bowerbird-si/laravel-rust-og-image/tree/main/crates/laravel-rust-og-image/LICENSES/) for bundled data.
+<!-- /kit:licence -->
+
+Maintenance status: active. Library code is MIT licensed (see [LICENSE](LICENSE)); bundled Open Sans fonts are licensed under Apache-2.0 (see [NOTICE](NOTICE) and [LICENSES/Apache-2.0.txt](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/crates/laravel-rust-og-image/LICENSES/Apache-2.0.txt)).
 
 Community package, not affiliated with Laravel.

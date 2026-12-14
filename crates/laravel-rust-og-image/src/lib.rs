@@ -1,24 +1,32 @@
-//! Pure-Rust Open Graph SVG and PNG card generator with cached fonts and pluggable templates for Laravel for Rust.
+//! Generate Open Graph cards as SVG or PNG.
 //!
 //! ```
-//! assert_eq!(laravel_rust_og_image::version(), env!("CARGO_PKG_VERSION"));
+//! use laravel_rust_og_image::OgCard;
+//!
+//! let card = OgCard::new("Release notes").subtitle("What changed this week");
+//! assert!(card.render_svg()?.contains("Release notes"));
+//! # Ok::<(), laravel_rust_og_image::OgImageError>(())
 //! ```
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
 
+mod card;
+mod error;
+#[cfg(feature = "laravel")]
+mod laravel;
+mod renderer;
+mod template;
+
+pub use card::{OgCard, OgTheme};
+pub use error::OgImageError;
+pub use renderer::{OgRenderer, OgRendererBuilder};
+pub use template::{DefaultTemplate, OgTemplate, escape_xml};
+
 /// The version of this crate.
 ///
 /// ```
-/// assert!(!laravel_rust_og_image::version().is_empty());
+/// assert_eq!(laravel_rust_og_image::version(), env!("CARGO_PKG_VERSION"));
 /// ```
 pub fn version() -> &'static str {
     env!("CARGO_PKG_VERSION")
-}
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn version_is_set() {
-        assert_eq!(super::version(), env!("CARGO_PKG_VERSION"));
-    }
 }

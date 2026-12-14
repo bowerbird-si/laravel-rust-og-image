@@ -5,16 +5,38 @@ documentation = "https://docs.rs/laravel-rust-og-image"
 readme = "README.md"
 keywords = ["laravel", "og-image"]
 categories = ["web-programming"]
-include = ["src/**", "examples/**", "README.md", "LICENSE", "Cargo.toml"]
+include = ["src/**", "assets/**", "examples/**", "LICENSES/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-license.workspace = true
+license = "MIT AND Apache-2.0"
 repository.workspace = true
 homepage.workspace = true
 authors.workspace = true
 
+[features]
+default = ["laravel", "bundled-fonts"]
+laravel = ["dep:laravel-rust"]
+bundled-fonts = []
+
 [dependencies]
+laravel-rust = { workspace = true, optional = true }
+resvg = { version = "0.45", default-features = false, features = ["text", "system-fonts"] }
+thiserror = "2"
+tiny-skia = "0.11"
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt"] }
+tower = { version = "0.5", features = ["util"] }
+
+[[example]]
+name = "quickstart"
+required-features = ["bundled-fonts"]
+
+[[example]]
+name = "laravel"
+required-features = ["laravel", "bundled-fonts"]
 
 [lints]
 workspace = true
