@@ -27,7 +27,7 @@ Implement `OgTemplate` or pass a closure `Fn(&OgCard) -> Result<String, OgImageE
 use laravel_rust_og_image::{OgCard, OgImageError, OgRenderer, escape_xml};
 
 fn render_custom(renderer: &OgRenderer, card: &OgCard) -> Result<Vec<u8>, OgImageError> {
-    renderer.render_with_template(card, |c: &OgCard| {
+    renderer.render_with_template(card, &|c: &OgCard| {
         let title = escape_xml(&c.title);
         Ok(format!(
             r##"<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
