@@ -30,7 +30,7 @@ See the [compiled example](https://github.com/bowerbird-si/laravel-rust-og-image
 
 ## Installation and configuration
 
-The default features are `laravel` (Laravel for Rust 0.3 HTTP response helpers) and `bundled-fonts` (embeds Apache-2.0 Open Sans Regular and Bold in a shared process-wide font cache). Disable default features and pick only what you need, such as `--no-default-features --features bundled-fonts` for framework-free PNG rendering.
+The default features are `laravel` (Laravel for Rust 0.4 HTTP response helpers) and `bundled-fonts` (embeds Apache-2.0 Open Sans Regular and Bold in a shared process-wide font cache). Disable default features and pick only what you need, such as `--no-default-features --features bundled-fonts` for framework-free PNG rendering.
 
 Read [Getting started](https://oss.bowerbird.si/og-image/docs/getting-started/) for Laravel routes, themes, custom fonts, and pluggable SVG templates.
 
@@ -39,7 +39,7 @@ Read [Getting started](https://oss.bowerbird.si/og-image/docs/getting-started/) 
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-og-image` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
+| `laravel-rust-og-image` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
@@ -47,6 +47,9 @@ Read [Getting started](https://oss.bowerbird.si/og-image/docs/getting-started/) 
 <!-- /kit:counts -->
 
 <!-- kit:related -->
+## Related packages
+
+- [`laravel-go-og-image`](https://github.com/bowerbird-si/laravel-go-og-image): the Go version of this package.
 <!-- /kit:related -->
 
 ## Contributing
