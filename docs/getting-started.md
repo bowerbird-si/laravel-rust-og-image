@@ -4,7 +4,7 @@ Install the crate, generate a 1200 × 630 Open Graph PNG in memory using cached 
 
 ## Install
 
-Use Rust 1.99 or later with Laravel for Rust 0.4.
+Use Rust 1.99 or later with Laravel for Rust 0.5.
 
 ```shellscript
 cargo add laravel-rust-og-image

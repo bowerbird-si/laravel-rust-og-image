@@ -1,7 +1,7 @@
 # laravel-rust-og-image
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-og-image/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-og-image/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-og-image?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-og-image) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-og-image?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-og-image) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT AND Apache-2.0](https://img.shields.io/badge/licence-MIT%20AND%20Apache--2.0-blue?style=flat)](#status-and-licence) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/crates/laravel-rust-og-image/src/lib.rs)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-og-image/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-og-image/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-og-image?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-og-image) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-og-image?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-og-image) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT AND Apache-2.0](https://img.shields.io/badge/licence-MIT%20AND%20Apache--2.0-blue?style=flat)](#status-and-licence) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-og-image/blob/main/crates/laravel-rust-og-image/src/lib.rs) [![Discord](https://img.shields.io/badge/community-Discord-5865F2?style=flat&logo=discord)](https://bowerbird.si/community)
 <!-- /kit:badges -->
 
 Pure-Rust Open Graph SVG and PNG card generator with cached fonts and pluggable templates for Laravel for Rust. Render 1200 × 630 social preview cards in memory without Node.js or headless browsers.
@@ -30,7 +30,7 @@ See the [compiled example](https://github.com/bowerbird-si/laravel-rust-og-image
 
 ## Installation and configuration
 
-The default features are `laravel` (Laravel for Rust 0.4 HTTP response helpers) and `bundled-fonts` (embeds Apache-2.0 Open Sans Regular and Bold in a shared process-wide font cache). Disable default features and pick only what you need, such as `--no-default-features --features bundled-fonts` for framework-free PNG rendering.
+The default features are `laravel` (Laravel for Rust 0.5 HTTP response helpers) and `bundled-fonts` (embeds Apache-2.0 Open Sans Regular and Bold in a shared process-wide font cache). Disable default features and pick only what you need, such as `--no-default-features --features bundled-fonts` for framework-free PNG rendering.
 
 Read [Getting started](https://oss.bowerbird.si/og-image/docs/getting-started/) for Laravel routes, themes, custom fonts, and pluggable SVG templates.
 
@@ -39,7 +39,7 @@ Read [Getting started](https://oss.bowerbird.si/og-image/docs/getting-started/) 
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-og-image` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
+| `laravel-rust-og-image` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
